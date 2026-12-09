@@ -82,7 +82,7 @@ main{position:relative;z-index:1}
 .glow{position:absolute;left:50%;top:56%;width:60%;height:60%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(212,154,106,.35),transparent 65%);filter:blur(10px)}
 .unit{position:absolute;left:50%;top:56%;width:31%;transform:translate(-50%,-50%);animation:float 6s ease-in-out infinite}
 .unit .prod{position:relative;z-index:1;width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(212,154,106,.18))}
-.unit .cup{position:absolute;z-index:0;left:52%;bottom:97%;width:80%;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) brightness(.96)}
+.unit .bob .cup{position:absolute;z-index:0;left:52%;bottom:97%;width:80%;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) brightness(.96)}
 @keyframes float{50%{transform:translate(-50%,calc(-50% - 12px))}}
 .steamwrap{position:absolute;inset:0;animation:float3 6s ease-in-out infinite}
 @keyframes float3{50%{transform:translateY(-12px)}}
@@ -202,6 +202,30 @@ body.cold .hero .kick::before,body.cold .hero .kick::after{background:#8FCBFF}
 @media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.ny{text-align:left}.specs{justify-content:center}}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- yeni yıl bileti ---- */
+.nyt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;max-width:480px;margin:0 0 26px;border-radius:20px;background:linear-gradient(120deg,rgba(241,201,163,.9),rgba(212,154,106,.55) 40%,rgba(156,91,52,.9));padding:1.5px;box-shadow:0 18px 44px -18px rgba(212,154,106,.7)}
+.nyt>div{background:linear-gradient(160deg,#21170F,#120C08)}
+.nyt .l{position:relative;border-radius:18.5px 0 0 18.5px;padding:14px 20px 14px 18px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#F6D9B8,#D49A6A 55%,#A8643B);color:#1A0E07;text-align:center}
+.nyt .l small{font-size:10px;font-weight:800;letter-spacing:.28em}
+.nyt .l b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.01em}
+.nyt .r{position:relative;border-radius:0 18.5px 18.5px 0;padding:14px 20px 14px 22px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;overflow:hidden}
+.nyt .r::before{content:"";position:absolute;left:0;top:10px;bottom:10px;border-left:2px dashed rgba(241,201,163,.45)}
+.nyt .r b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:17px;line-height:1.2;background:linear-gradient(100deg,#FBE7D3,#F1C9A3 40%,#D49A6A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nyt .r span{font-size:14px;color:var(--soft)}
+.nyt .r::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,220,.12),transparent);animation:shine 4.5s ease-in-out infinite}
+.nyt .notch{position:absolute;left:var(--nx);width:16px;height:16px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+.nyt .notch.t{top:-8px}.nyt .notch.b{bottom:-8px}
+.nyt .sp{position:absolute;width:var(--s,14px);height:var(--s,14px);background:#FBE7D3;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px rgba(255,220,180,.9));animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+@keyframes twinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+body.cold .nyt .l{background:linear-gradient(150deg,#F6D9B8,#D49A6A 55%,#A8643B)}
+@media(max-width:860px){.nyt{margin-left:auto;margin-right:auto}}
+@media(max-width:400px){.nyt .l{padding:12px 14px}.nyt .l b{font-size:24px}.nyt .r{padding:12px 14px 12px 16px}.nyt .r b{font-size:15px}.nyt .r span{font-size:13px}}
+/* ---- iOS düzeltmeleri ---- */
+.unit{animation:none!important}
+.unit .bob{position:relative;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:520px){.top .pill{display:inline-flex;font-size:11px;padding:7px 12px;letter-spacing:.12em}.brand b{display:none}}
 </style>
 </head>
 <body>
@@ -223,7 +247,7 @@ body.cold .hero .kick::before,body.cold .hero .kick::after{background:#8FCBFF}
 
     <section class="hero">
       <div>
-        <div class="ny rv"><span class="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1 1 2 6 1 6 1zM12 9c2-4 7-4 6-1-1 2-6 1-6 1z"/></svg></span><span><b>NEW YEAR SPECIAL</b><span>Launching with an exclusive New Year discount</span></span></div>
+        <div class="nyt rv"><div class="l"><small>NEW YEAR</small><b>2027</b></div><div class="r"><b>Exclusive launch discount</b><span>Follow us and grab it first</span></div><i class="sp" style="right:14px;top:8px;--s:12px"></i><i class="sp" style="right:42px;bottom:9px;--s:8px;--dl:-.8s"></i><i class="sp" style="left:8px;top:6px;--s:9px;--dl:-1.6s"></i></div>
         <div class="kick rv">COFFEE ON THE MOVE</div>
         <h1 class="rv d1"><span class="mh">Your coffee,<span class="l2 cu">perfect</span>on the road.</span><span class="mc">Your iced latte,<span class="l2 cu">ice cold</span>on the road.</span></h1>
         <p class="lead rv d2"><span class="mh">Heats your drink up to 58°C (136°F) for hot coffee on cold mornings. Sits right in your car’s cup holder.</span><span class="mc">Cools it down to 5°C (41°F) to keep iced lattes and sodas cold the whole drive.</span> Americano.Go is coming soon.</p>
@@ -246,8 +270,8 @@ body.cold .hero .kick::before,body.cold .hero .kick::after{background:#8FCBFF}
         <div class="glow"></div>
         <div class="steamwrap"><svg class="steam" viewBox="0 0 120 120"><path d="M40 115c-14-18 14-30 0-50s12-34 2-60"/><path d="M62 115c-12-20 16-30 2-52s12-30 4-58"/><path d="M84 115c-14-18 12-28-2-48s12-32 4-60"/></svg></div>
         <div class="floor"></div>
-        <div class="unit"><img class="cup" src="cup.png" alt="">
-        <img class="prod" id="prod" src="product.png" alt=""></div>
+        <div class="unit"><div class="bob"><img class="cup" src="cup.png" alt="">
+        <img class="prod" id="prod" src="product.png" alt=""></div></div>
         <div class="bean" style="left:6%;top:30%;--s:30px;--r:-30deg;--d:7s"><svg><use href="#bean"/></svg></div>
         <div class="bean" style="left:16%;top:70%;--s:40px;--r:20deg;--d:8s;--dl:-2s;--x:-8px"><svg><use href="#bean"/></svg></div>
         <div class="bean" style="right:10%;top:12%;--s:26px;--r:50deg;--d:6s;--dl:-1s"><svg><use href="#bean"/></svg></div>
@@ -324,6 +348,14 @@ body.cold .hero .kick::before,body.cold .hero .kick::after{background:#8FCBFF}
     }, { passive: true });
   }
 
+
+
+  /* yeni yıl bileti çentikleri */
+  const nyt = document.querySelector('.nyt');
+  if (nyt) {
+    const cut = () => nyt.style.setProperty('--cut', (nyt.querySelector('.l').offsetWidth + 1.5) + 'px');
+    cut(); window.addEventListener('resize', cut); if (document.fonts) document.fonts.ready.then(cut);
+  }
 
   /* sıcak / soğuk */
   const modeBox = document.getElementById('mode');
